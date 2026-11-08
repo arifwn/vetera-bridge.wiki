@@ -4,7 +4,10 @@
 [Satura Bridge](https://github.com/sigildeveloper/satura-bridge) uses Bluetooth PAN, which these phones predate. Vetera Bridge uses the phone's GSM data dial-up stack, redirected to Bluetooth serial by gnubox. If your phone has PAN, Satura is the better fit.
 
 **Does the phone need a SIM card?**
-Generally no call is placed, so no working SIM is needed. Some phones refuse to start in a usable profile without one: the S60 3rd Edition FP2 phones need a SIM inserted (even a dead one) so they boot in General instead of Offline.
+Yes, for most phones, but it doesn't have to work. No real call is placed, so a dead or inactive SIM is fine. It's needed only so the phone starts up properly:
+
+- **S60 1st Edition** (N-Gage, 3650, 7650) and **S60 2nd Edition FP1** (7610 and friends) won't boot without a SIM.
+- **S60 3rd Edition FP2** (E5-00, C5-00) boots without one, but in the Offline profile, where Bluetooth data doesn't work. With a SIM it boots in General.
 
 **Does this use my mobile data or make a call?**
 No. gnubox points the `Bt` access point at Bluetooth, so the "call" goes to the ESP32. If the log shows no Bluetooth activity when you dial, gnubox isn't set up and the phone *may* try to dial the access point's number. That is why you set it to something undiallable.
