@@ -37,7 +37,7 @@ From [RetroWEB](http://retroweb.bjrno.com/):
 
 **RetroWEB** turns modern pages into simple legacy HTML, converts images to small GIFs and splits large pages, picking a profile from the browser's `User-Agent`. It fetches https:// sites itself, so plain `http://` links work for them too. It doesn't support `CONNECT`, so the phone's own HTTPS connections go direct while it is on. `http://<any site>/.retroweb/client-info` shows which browser and profile it detected.
 
-**Custom** takes any host name or IP and a port.
+**Custom** takes any host name or IP and a port, including a proxy you run yourself, see [Running your own proxy](#running-your-own-proxy).
 
 ## Which one to pick
 
@@ -51,10 +51,48 @@ From [RetroWEB](http://retroweb.bjrno.com/):
 
 Add your experience with a preset on a given phone here.
 
+## Running your own proxy
+
+You don't have to use a public proxy. Any HTTP proxy on a computer the bridge can reach works with **Custom**: the bridge connects to it over WiFi, so a PC, server or Raspberry Pi on the same network is enough. Your traffic then stays with you instead of passing through a stranger's server, and you can tune the output for your phone's screen.
+
+### Example: retro-proxy
+
+[retro-proxy](https://github.com/DrKylstein/retro-proxy) by DrKylstein is a small Node.js proxy made for vintage browsers. It fetches sites over HTTPS on the phone's behalf, rewrites `https://` links in the page to `http://`, and can strip CSS and JavaScript and shrink images.
+
+On the computer (needs Node.js and Yarn):
+
+```sh
+git clone https://github.com/DrKylstein/retro-proxy.git
+cd retro-proxy
+yarn install
+cp example.env .env
+cp allowed.txt.example allowed.txt
+yarn start
+```
+
+Before starting, edit `.env` for a small phone screen. The defaults are sized for a desktop retro PC:
+
+```sh
+PORT=3000
+NO_CSS=true      # Opera 6 understands little CSS
+NO_JS=true
+RESIZE_TO=240    # default 800: shrinks image files, saves the phone's memory
+SCALE_TO=170     # default 608: displayed image width, fits a 176-pixel screen
+```
+
+`allowed.txt` lists sites that are passed through without stripping CSS or resizing images, useful for retro sites that already render well.
+
+Then on the bridge's `/proxy` page, pick **Custom** and enter the computer's LAN IP (e.g. `192.168.1.20`) and port `3000`. Give that computer a fixed IP (a DHCP reservation in your router) so the setting keeps working, and allow the port through its firewall.
+
+Things to know:
+
+- retro-proxy only handles plain HTTP requests, not `CONNECT`. With a Custom proxy the bridge sends port 443 through it as `CONNECT`, so the phone's own `https://` connections fail while it is on. Use `http://` addresses instead: retro-proxy fetches the HTTPS version for you, and links on proxied pages are already rewritten to `http://`.
+- It's built for desktop retro browsers, so heavy modern pages can still be too big for an S60 phone. FrogFind's reader or RetroWEB may do better on those.
+
 ## Caveats
 
 - **HTTPS presets re-sign every site** with their own certificate. Install their root CA on the phone first (15pmm01.com has the files and instructions), and remember the proxy operator can read that traffic.
-- **All proxies are run by third parties.** Don't send passwords or personal details through them.
+- **Public proxies are run by third parties.** Don't send passwords or personal details through them, or run your own.
 - **WAP gateways (port 9201) are not HTTP proxies** and won't work in Custom.
 - An HTTP-only proxy may refuse `CONNECT`, so https:// sites fail while it is on. The serial log shows `proxy refused CONNECT` with the proxy's answer.
 - Anything that speaks a non-HTTP protocol over port 80 or 443 stops working while a proxy is on. Switch it off to go direct again.
