@@ -29,6 +29,7 @@ See [Flashing a prebuilt binary](https://github.com/arifwn/vetera-bridge#flashin
 |---|---|
 | S60 1st Edition (N-Gage, N-Gage QD, 3650, 7650) | **off** (default) |
 | Series 80 (9300, 9300i, 9500) | **off** (default) |
+| UIQ (Sony Ericsson P800) | **off** (default) |
 | S60 2nd Edition FP1 (7610 and friends) | **on** |
 | A mix of the above on one bridge | **auto** |
 
@@ -45,6 +46,7 @@ This step depends on the phone. Follow the matching README section:
 - [S60 1st Edition](https://github.com/arifwn/vetera-bridge#phone-setup-s60-1st-edition-tested-on-the-n-gage-classic-n-gage-qd-nokia-3650-and-nokia-7650)
 - [S60 2nd Edition FP1](https://github.com/arifwn/vetera-bridge#phone-setup-s60-2nd-edition-fp1-tested-on-the-nokia-7610)
 - [Series 80](https://github.com/arifwn/vetera-bridge#phone-setup-series-80-nokia-9300-9300i-and-9500)
+- [UIQ (Sony Ericsson P800)](https://github.com/arifwn/vetera-bridge#phone-setup-uiq-sony-ericsson-p800)
 - [S60 3rd Edition FP2](https://github.com/arifwn/vetera-bridge#phone-setup-s60-3rd-edition-fp2-nokia-e5-00-and-c5-00-untested-here)
 
 To double-check settings, see [[Phone Configurations]]. Other phones: check [[Community Phone Notes]].

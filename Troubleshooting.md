@@ -29,9 +29,9 @@ The phone isn't attempting Bluetooth. gnubox didn't store the bridge as its seri
 
 Classic S60 2nd Edition symptom: the phone wants an encrypted link and the bridge isn't providing one. Set security to **on** (or **auto** with the phone's factory name). gnubox's `Options → Debug → Test comm channel` should then write `123456Error = 0` and `78 Error = -3` to `c:\nokia\ctest.txt`. `Error = -6005` means security is still off for this phone. See [[Bluetooth Security]].
 
-## An S60 1st Edition or Series 80 phone stopped connecting
+## An S60 1st Edition, Series 80 or UIQ phone stopped connecting
 
-Security is probably on, or auto with a renamed phone. Set it to **off** with the BOOT button (hold 3 s until the LED blinks once).
+Security is probably on, or auto (which never recognises UIQ phones, and treats a renamed phone as a newer one). Set it to **off** with the BOOT button (hold 3 s until the LED blinks once).
 
 ## PPP doesn't come up, or authentication fails
 

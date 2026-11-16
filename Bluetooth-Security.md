@@ -4,7 +4,7 @@ The bridge can require an authenticated, encrypted Bluetooth link before a phone
 
 | Setting | Behaviour | For |
 |---|---|---|
-| **off** (default) | No phone gets security | S60 1st Edition, Series 80 |
+| **off** (default) | No phone gets security | S60 1st Edition, Series 80, UIQ (P800) |
 | **on** | Every phone must authenticate and encrypt | S60 2nd Edition |
 | **auto** | Decides per phone from its Bluetooth name | A mix of both on one bridge |
 
@@ -20,7 +20,7 @@ When a phone opens the serial channel, the bridge reads its Bluetooth name. If t
 
 `N-Gage`, `NGage`, `3650`, `3600`, `3660`, `3620`, `7650`, `9210`, `9290`, `9300` (also matches 9300i), `9500`
 
-Any other name gets authentication and encryption first.
+Any other name gets authentication and encryption first. UIQ phones (Sony Ericsson P800) aren't on the list, so use off for them.
 
 So if you **renamed your phone** and the model number is gone from its name, auto treats it as a newer phone. Rename it back, or use off/on instead.
 

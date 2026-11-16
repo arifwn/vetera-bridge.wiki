@@ -4,14 +4,14 @@ Every setting per platform in one place. The step-by-step setup is in the README
 
 ## At a glance
 
-| | S60 1st Edition | S60 2nd Edition FP1 | Series 80 | S60 3rd Edition FP2 |
-|---|---|---|---|---|
-| Example phones | N-Gage, N-Gage QD, 3650, 7650 | 7610, 6670, 3230, 6260, 6620 | 9300, 9300i, 9500 | E5-00, C5-00 |
-| Bridge security | **off** | **on** | **off** | not confirmed (try off, then on) |
-| gnubox | Mika Raento's S60v1 | -xan-'s v1.1 (`gnubox_7610.sis` etc.) | janseris' GnuBox for Series 80 | thangnd58's port |
-| Access point | `Bt` (you create it) | `Bt` (you create it) | `GnuBox BT` (GnuBox creates it) | `Bt` (GnuBox creates it) |
-| Bearer | GSM data | Data call (not GPRS) | Created by GnuBox | Packet data (GPRS) |
-| Browser | Opera 6.20 | Opera 8.65 | Built-in Web, Opera Mini 4.2 | Built-in Web |
+| | S60 1st Edition | S60 2nd Edition FP1 | Series 80 | UIQ | S60 3rd Edition FP2 |
+|---|---|---|---|---|---|
+| Example phones | N-Gage, N-Gage QD, 3650, 7650 | 7610, 6670, 3230, 6260, 6620 | 9300, 9300i, 9500 | P800 | E5-00, C5-00 |
+| Bridge security | **off** | **on** | **off** | **off** | not confirmed (try off, then on) |
+| gnubox | Mika Raento's S60v1 | -xan-'s v1.1 (`gnubox_7610.sis` etc.) | janseris' GnuBox for Series 80 | -xan-'s UIQ v1.0 (`gnubox_p800.sis`) | thangnd58's port |
+| Access point | `Bt` (you create it) | `Bt` (you create it) | `GnuBox BT` (GnuBox creates it) | `Bt` (you create it) | `Bt` (GnuBox creates it) |
+| Bearer | GSM data | Data call (not GPRS) | Created by GnuBox | Dial-up (CSD, not GPRS) | Packet data (GPRS) |
+| Browser | Opera 6.20 | Opera 8.65 | Built-in Web, Opera Mini 4.2 | Built-in browser | Built-in Web |
 
 Bluetooth pairing is the same for all: **Vetera Bridge &lt;number&gt;**, PIN `0000`.
 
@@ -63,6 +63,14 @@ Bluetooth pairing is the same for all: **Vetera Bridge &lt;number&gt;**, PIN `00
 **Don't** save `GnuBox BT` in Control panel: it insists on a phone number and turns into a real GSM data call. **Connect** (or Settings → `Repair access point`) repairs it.
 
 **Check**: status line shows `CONNECTED since hh:mm`. Log at `C:\Documents\GnuBox\gnubox-log.txt`.
+
+## UIQ
+
+**Internet account `Bt`**: dial-up (CSD, not GPRS), with a phone number that can't be dialled.
+
+**gnubox**: back up the phone, `auto set modem ID` once after installing, then `2box Bluetooth → Serial port` → the bridge. When asked about encryption, answer **No** (the bridge's security is off). Set `Bt` as the browser's internet account.
+
+**Undo**: `auto unset modem ID` gives the phone its own modem back for real data calls.
 
 ## S60 3rd Edition FP2
 

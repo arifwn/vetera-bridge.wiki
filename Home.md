@@ -1,6 +1,6 @@
 # Vetera Bridge wiki
 
-Vetera Bridge is ESP32 firmware that gives pre-PAN retro phones (Nokia N-Gage, 3650, 7650, 7610, the 9300/9500 Communicators and others) internet access over WiFi. The phone makes what it thinks is a GSM data call, gnubox redirects it to a Bluetooth serial link, and the ESP32 terminates the PPP connection and NATs it out over WiFi.
+Vetera Bridge is ESP32 firmware that gives pre-PAN retro phones (Nokia N-Gage, 3650, 7650, 7610, the 9300/9500 Communicators, the Sony Ericsson P800 and others) internet access over WiFi. The phone makes what it thinks is a GSM data call, gnubox redirects it to a Bluetooth serial link, and the ESP32 terminates the PPP connection and NATs it out over WiFi.
 
 ```
 [Phone] --Bluetooth RFCOMM, raw PPP--> [ESP32] --WiFi + NAT--> Internet
